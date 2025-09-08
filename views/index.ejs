@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+        body { font-family: system-ui, Arial, sans-serif; margin: 0; padding: 2rem; background: #f7f7fb; color: #222; }
+        .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; }
+        form { display: grid; gap: 1rem; }
+        label { font-weight: 600; }
+        input, textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        button { background: #2d6cdf; color: white; padding: 0.75rem 1rem; border: 0; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .message { margin: 1rem 0; padding: 0.75rem 1rem; background: #fff2f0; color: #c0392b; border: 1px solid #f5c6cb; border-radius: 8px; }
+    </style>
+    <!-- Inline styles for simplicity; in real apps, move to /public/styles.css -->
+</head>
+<body>
+    <div class="container">
+        <h1>Server-Side Rendering + Form</h1>
+        <p>This page is rendered on the server using EJS. Submit the form to see server-side handling.</p>
+
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+
+        <form method="POST" action="/submit">
+            <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" value="<%= formData.name || '' %>" placeholder="Jane Doe" />
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" value="<%= formData.email || '' %>" placeholder="jane@example.com" />
+            </div>
+            <div>
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment" rows="4" placeholder="Say hello!"><%= formData.comment || '' %></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
+
