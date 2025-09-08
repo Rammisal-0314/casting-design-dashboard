@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Upload</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial; margin: 0; padding: 24px; background: #0f172a; color: #e2e8f0; }
+      .card { max-width: 720px; margin: 0 auto; padding: 24px; background: #111827; border: 1px solid #1f2937; border-radius: 12px; }
+      input, button { font: inherit; }
+      input[type="text"] { width: 100%; padding: 8px 12px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #334155; background: #0b1020; color: #e2e8f0; }
+      input[type="file"] { margin: 8px 0 16px; }
+      button { padding: 10px 16px; background: #2563eb; color: white; border: 0; border-radius: 8px; cursor: pointer; }
+      button:disabled { opacity: .6; cursor: not-allowed; }
+      .muted { color: #94a3b8; }
+      .success { color: #22c55e; }
+      .error { color: #ef4444; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Upload Website ZIP</h1>
+      <p class="muted">Requires UPLOAD_TOKEN. File field name is <code>file</code>.</p>
+      <input id="token" type="text" placeholder="Upload token (x-upload-token)" />
+      <input id="file" type="file" accept=".zip,application/zip" />
+      <div>
+        <button id="upload">Upload</button>
+      </div>
+      <p id="status" class="muted"></p>
+    </div>
+    <script>
+      const btn = document.getElementById('upload');
+      const file = document.getElementById('file');
+      const token = document.getElementById('token');
+      const status = document.getElementById('status');
+      btn.addEventListener('click', async () => {
+        if (!file.files[0]) { status.textContent = 'Choose a ZIP first'; status.className = 'error'; return; }
+        btn.disabled = true; status.textContent = 'Uploading...'; status.className = 'muted';
+        const form = new FormData();
+        form.append('file', file.files[0]);
+        try {
+          const res = await fetch('/admin/upload', { method: 'POST', headers: { 'x-upload-token': token.value }, body: form });
+          if (!res.ok) throw new Error('Upload failed');
+          status.textContent = 'Upload successful. Reload the homepage to view your site.'; status.className = 'success';
+        } catch (e) {
+          status.textContent = 'Upload failed.'; status.className = 'error';
+        } finally { btn.disabled = false; }
+      });
+    </script>
+  </body>
+  </html>
+
